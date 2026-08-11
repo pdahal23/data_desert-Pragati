@@ -1,0 +1,34 @@
+# Raw data — the full multi-source pipeline (BEA, Census, CHR, CDC PLACES,
+# FCC, LAUS, SAIPE, vital statistics, etc.). Large, not needed for the
+# insight itself — only the small processed output matters here.
+data/raw/
+
+# Merged panel — too large for GitHub (500MB+), not needed by anyone
+# who has the processed output.
+data/outcome/_temp/
+*.dta
+
+# Stata run logs — not needed, regenerate on your own machine if needed.
+log/
+
+# Other large/derived files that shouldn't be versioned
+*.rds
+*.rda
+
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Quarto build artifacts
+/.quarto/
+*_files/
+*_cache/
+
+# macOS
+.DS_Store
+
+# Editor/IDE
+.vscode/

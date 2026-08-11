@@ -1,0 +1,45 @@
+---
+title: "Data Deserts are not Random"
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+---
+
+## The question
+
+Is missing county-level data spread evenly across the United States, or does it cluster in predictable, systematic ways?
+
+## Let's explore the data first
+
+```{=html}
+<iframe src="../data_availability_dashboard.html" width="100%" height="800" style="border:none;"></iframe>
+```
+
+## Patterns That We can See
+All the missing variables are not very random. They have some similarities.
+
+## Finding 1: Missingness is not evenly spread
+
+```{r}
+knitr::include_graphics("../figures/01_missingness_hist.png")
+```
+
+Across 3,146 US counties, the share of variable-years missing (2008-2022) averages 59.0%, with a fairly narrow interquartile range (57.0%-60.7%) but a real right-skewed tail extending toward counties missing nearly all of their data. If missingness were random noise, we would expect a much tighter, symmetric distribution around the mean rather than this skew.
+
+## Finding 2: Rural counties are more affected
+
+```{r}
+knitr::include_graphics("../figures/02_missingness_by_rural.png")
+```
+
+Rural counties are missing an average of 60.1% of variable-years. With 3,143 counties in the comparison, the missingness is highly statistically significant (Welch's t = 32.6), meaning it is essentially impossible to attribute to chance alone, even though the size of the gap itself is modest.
+
+## What this means
+
+The pattern is not random: missingness is structured, both by geography (rural counties systematically show more gaps) and by variable type. The worst-covered variables in this panel are concentrated in modeled overdose-death estimates and health statistics broken out for small subpopulations (e.g., Native Hawaiian/Pacific Islander-specific rates), consistent with small-population statistical suppression rules rather than outright neglect of rural areas. Together, these findings suggest that "data deserts" reflect real structural features of how US data infrastructure collects and releases information, rather than arbitrary gaps.
+
+
